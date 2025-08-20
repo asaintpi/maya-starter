@@ -11,3 +11,13 @@ def health() -> dict[str, str]:
 @app.get("/whoami")
 def whoami() -> dict[str, str]:
     return {"app": "Maya Starter", "version": "0.0.1"}
+
+
+@app.get("/hello/{name}")
+def hello(name: str, shout: bool = False) -> dict[str, str]:
+    msg = f"hello, {name}"
+
+    if shout:
+        msg = msg.upper()
+
+    return {"message": msg}
